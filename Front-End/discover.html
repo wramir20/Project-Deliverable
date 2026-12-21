@@ -1,0 +1,59 @@
+<html>
+<head>
+  <title>Find my Song — Discover</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@latest/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.28/dist/sweetalert2.all.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Find my Song</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="discover.html" class="active">Discover</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Search Music</h2>
+      <form id="search-form" class="search-bar">
+        <input type="text" id="search-input" placeholder="Search song, artist, or album..." required />
+        <button type="submit">Search</button>
+      </form>
+      <h3 id="search-heading" style="display: none; margin-bottom: 0.5rem;">Search Results</h3>
+      <div id="search-results" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Submit a Rating</h2>
+      <form id="rating-form">
+        <input type="text" id="song-input" placeholder="Song Title" required />
+        <input type="text" id="artist-input" placeholder="Artist Name" required />
+        <select id="rating-select" required>
+          <option value="">Select Rating...</option>
+          <option value="5">5 - Banger </option>
+          <option value="4">4 - Good </option>
+          <option value="3">3 - Ehh ._. </option>
+          <option value="2">2 - Lame</option>
+          <option value="1">1 - Trash </option>
+        </select>
+        <textarea id="comment-input" rows="3" placeholder="Share your opinion..."></textarea>
+        <button type="submit">Share your Rating</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Ratings Distribution</h2>
+      <div class="chart-container">
+        <canvas id="ratings-chart"></canvas>
+      </div>
+    </section>
+
+    <h2>Public Ratings</h2>
+    <section id="ratings-list" class="grid"></section>
+  </main>
+</body>
+</html>
